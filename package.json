@@ -1,0 +1,27 @@
+{
+  "name": "react-19-ref-experiments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible experiments for the React 19 Deep Dive, Part 9: why a ref is null",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "all": "node run.mjs",
+    "browser": "playwright install chromium",
+    "lint-check": "node lint/check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3"
+  }
+}

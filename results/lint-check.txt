@@ -1,0 +1,11 @@
+eslint 9.39.5 | eslint-plugin-react-hooks 7.1.1
+rules: react-hooks/exhaustive-deps = warn, react-hooks/refs = error
+
+REPORTED CleanupReadsDomRef
+           line 9: react-hooks/exhaustive-deps: The ref value 'ref.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'ref.cu
+clean    CleanupCopiesNode
+REPORTED CleanupReadsPlainRef
+           line 32: react-hooks/exhaustive-deps: The ref value 'ref.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'ref.cu
+clean    LazyInit
+REPORTED RenderRead
+           line 50: react-hooks/refs: Error: Cannot access refs during render

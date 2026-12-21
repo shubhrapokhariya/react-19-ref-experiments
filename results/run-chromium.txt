@@ -1,0 +1,785 @@
+react 19.3.1 | react-dom 19.3.1 | playwright 1.63.0 | Chromium 153.0.8010.12
+
+==================== r01-unmount.jsx ====================
+
+--- dev + StrictMode
+  mounted                      connected: true   visible: true   ref.current: <input id="field">
+  unmounted                    connected: false  visible: false  ref.current: null
+  mounted again                connected: true   visible: true   ref.current: <input id="field">  same node: false
+  [console] none
+
+--- dev, no StrictMode
+  mounted                      connected: true   visible: true   ref.current: <input id="field">
+  unmounted                    connected: false  visible: false  ref.current: null
+  mounted again                connected: true   visible: true   ref.current: <input id="field">  same node: false
+  [console] none
+
+--- production build
+  mounted                      connected: true   visible: true   ref.current: <input id="field">
+  unmounted                    connected: false  visible: false  ref.current: null
+  mounted again                connected: true   visible: true   ref.current: <input id="field">  same node: false
+  [console] none
+
+==================== r02-conditional-same-handler.jsx ====================
+
+--- dev + StrictMode
+  right after setOpen(true):              ref.current = null
+  same click, one timeout later:          ref.current = <input id="field">
+  right after flushSync(setOpen(true)):   ref.current = <input id="field">
+  [console] none
+
+--- dev, no StrictMode
+  right after setOpen(true):              ref.current = null
+  same click, one timeout later:          ref.current = <input id="field">
+  right after flushSync(setOpen(true)):   ref.current = <input id="field">
+  [console] none
+
+--- production build
+  right after setOpen(true):              ref.current = null
+  same click, one timeout later:          ref.current = <input id="field">
+  right after flushSync(setOpen(true)):   ref.current = <input id="field">
+  [console] none
+
+==================== r03-read-during-render.jsx ====================
+
+--- dev + StrictMode
+  first mount                : render sees null -> render sees null -> layout effect sees <input id="first"> -> layout effect sees <input id="first">
+  unrelated re-render        : render sees <input id="first"> -> render sees <input id="first"> -> layout effect sees <input id="first">
+  key changes (new <input>)  : render sees <input id="first"> -> render sees <input id="first"> -> layout effect sees <input id="second">
+  [console] none
+
+--- dev, no StrictMode
+  first mount                : render sees null -> layout effect sees <input id="first">
+  unrelated re-render        : render sees <input id="first"> -> layout effect sees <input id="first">
+  key changes (new <input>)  : render sees <input id="first"> -> layout effect sees <input id="second">
+  [console] none
+
+--- production build
+  first mount                : render sees null -> layout effect sees <input id="first">
+  unrelated re-render        : render sees <input id="first"> -> layout effect sees <input id="first">
+  key changes (new <input>)  : render sees <input id="first"> -> layout effect sees <input id="second">
+  [console] none
+
+==================== r04-ref-not-passed.jsx ====================
+
+--- dev + StrictMode
+  () => <input />              connected: true   visible: true   ref.current: null
+  (props) => {...props}        connected: true   visible: true   ref.current: <input id="b">
+  ({ ref }) => ref={ref}       connected: true   visible: true   ref.current: <input id="c">
+  ({ placeholder }) => ...     connected: true   visible: true   ref.current: null
+  forwardRef                   connected: true   visible: true   ref.current: <input id="e">
+  [console] none
+
+--- dev, no StrictMode
+  () => <input />              connected: true   visible: true   ref.current: null
+  (props) => {...props}        connected: true   visible: true   ref.current: <input id="b">
+  ({ ref }) => ref={ref}       connected: true   visible: true   ref.current: <input id="c">
+  ({ placeholder }) => ...     connected: true   visible: true   ref.current: null
+  forwardRef                   connected: true   visible: true   ref.current: <input id="e">
+  [console] none
+
+--- production build
+  () => <input />              connected: true   visible: true   ref.current: null
+  (props) => {...props}        connected: true   visible: true   ref.current: <input id="b">
+  ({ ref }) => ref={ref}       connected: true   visible: true   ref.current: <input id="c">
+  ({ placeholder }) => ...     connected: true   visible: true   ref.current: null
+  forwardRef                   connected: true   visible: true   ref.current: <input id="e">
+  [console] none
+
+==================== r05-shared-ref.jsx ====================
+
+--- dev + StrictMode
+  only #main mounted           connected: true   visible: true   ref.current: <input id="main">
+  #popup opened                connected: true   visible: true   ref.current: <input id="popup">
+  #popup closed                connected: true   visible: true   ref.current: null
+  [console] none
+
+--- dev, no StrictMode
+  only #main mounted           connected: true   visible: true   ref.current: <input id="main">
+  #popup opened                connected: true   visible: true   ref.current: <input id="popup">
+  #popup closed                connected: true   visible: true   ref.current: null
+  [console] none
+
+--- production build
+  only #main mounted           connected: true   visible: true   ref.current: <input id="main">
+  #popup opened                connected: true   visible: true   ref.current: <input id="popup">
+  #popup closed                connected: true   visible: true   ref.current: null
+  [console] none
+
+==================== r06-activity-hide-show.jsx ====================
+
+--- dev + StrictMode
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+  style attribute while hidden: display: none !important;
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+  input value after all that: typed before hiding
+  [console] none
+
+--- dev, no StrictMode
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+  style attribute while hidden: display: none !important;
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+  input value after all that: typed before hiding
+  [console] none
+
+--- production build
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+  style attribute while hidden: display: none !important;
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+  input value after all that: typed before hiding
+  [console] none
+
+==================== r07-activity-starts-hidden.jsx ====================
+
+--- dev + StrictMode
+  hidden since mount           connected: true   visible: false  ref.current: null
+    callback ref: (nothing)
+  first show                   connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach -> callback: cleanup -> callback: attach
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+    callback ref: callback: cleanup
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach -> callback: cleanup -> callback: attach
+  [console] none
+
+--- dev, no StrictMode
+  hidden since mount           connected: true   visible: false  ref.current: null
+    callback ref: (nothing)
+  first show                   connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+    callback ref: callback: cleanup
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach
+  [console] none
+
+--- production build
+  hidden since mount           connected: true   visible: false  ref.current: null
+    callback ref: (nothing)
+  first show                   connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach
+  hidden                       connected: true   visible: false  ref.current: null  same node: true
+    callback ref: callback: cleanup
+  shown again                  connected: true   visible: true   ref.current: <input id="field">  same node: true
+    callback ref: callback: attach
+  [console] none
+
+==================== r08-activity-show-then-focus.jsx ====================
+
+--- dev + StrictMode
+  setMode('visible'), next line:            ref.current is null, input exists: true
+    -> input focused: false
+  flushSync(() => setMode('visible')):      ref.current is the input, input exists: true
+    -> input focused: true
+  [console] none
+
+--- dev, no StrictMode
+  setMode('visible'), next line:            ref.current is null, input exists: true
+    -> input focused: false
+  flushSync(() => setMode('visible')):      ref.current is the input, input exists: true
+    -> input focused: true
+  [console] none
+
+--- production build
+  setMode('visible'), next line:            ref.current is null, input exists: true
+    -> input focused: false
+  flushSync(() => setMode('visible')):      ref.current is the input, input exists: true
+    -> input focused: true
+  [console] none
+
+==================== r09-suspense-urgent.jsx ====================
+
+--- dev + StrictMode
+  before, inside               connected: true   visible: true   ref.current: <input id="inside">
+  before, outside              connected: true   visible: true   ref.current: <input id="outside">
+  fallback in DOM: true
+  suspended, inside            connected: true   visible: false  ref.current: null  same node: true
+  suspended, outside           connected: true   visible: true   ref.current: <input id="outside">
+  style attribute on the inside input: display: none !important;
+  fallback in DOM: false
+  revealed, inside             connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  input value after all that: half a sentence
+  [console] none
+
+--- dev, no StrictMode
+  before, inside               connected: true   visible: true   ref.current: <input id="inside">
+  before, outside              connected: true   visible: true   ref.current: <input id="outside">
+  fallback in DOM: true
+  suspended, inside            connected: true   visible: false  ref.current: null  same node: true
+  suspended, outside           connected: true   visible: true   ref.current: <input id="outside">
+  style attribute on the inside input: display: none !important;
+  fallback in DOM: false
+  revealed, inside             connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  input value after all that: half a sentence
+  [console] none
+
+--- production build
+  before, inside               connected: true   visible: true   ref.current: <input id="inside">
+  before, outside              connected: true   visible: true   ref.current: <input id="outside">
+  fallback in DOM: true
+  suspended, inside            connected: true   visible: false  ref.current: null  same node: true
+  suspended, outside           connected: true   visible: true   ref.current: <input id="outside">
+  style attribute on the inside input: display: none !important;
+  fallback in DOM: false
+  revealed, inside             connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  input value after all that: half a sentence
+  [console] none
+
+==================== r10-suspense-transition.jsx ====================
+
+--- dev + StrictMode
+  before                       connected: true   visible: true   ref.current: <input id="inside">
+  fallback in DOM: false   #results says: no results yet
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  #results says: 3 results
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+--- dev, no StrictMode
+  before                       connected: true   visible: true   ref.current: <input id="inside">
+  fallback in DOM: false   #results says: no results yet
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  #results says: 3 results
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+--- production build
+  before                       connected: true   visible: true   ref.current: <input id="inside">
+  fallback in DOM: false   #results says: no results yet
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  #results says: 3 results
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+==================== r11-suspense-after-await.jsx ====================
+
+--- dev + StrictMode
+  await fetchSomething(); setP(promise)
+    fallback in DOM: true
+    while data is loading      connected: true   visible: false  ref.current: null
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  await fetchSomething(); startTransition(() => setP(promise))
+    fallback in DOM: false
+    while data is loading      connected: true   visible: true   ref.current: <input id="inside">
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  [console] none
+
+--- dev, no StrictMode
+  await fetchSomething(); setP(promise)
+    fallback in DOM: true
+    while data is loading      connected: true   visible: false  ref.current: null
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  await fetchSomething(); startTransition(() => setP(promise))
+    fallback in DOM: false
+    while data is loading      connected: true   visible: true   ref.current: <input id="inside">
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  [console] none
+
+--- production build
+  await fetchSomething(); setP(promise)
+    fallback in DOM: true
+    while data is loading      connected: true   visible: false  ref.current: null
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  await fetchSomething(); startTransition(() => setP(promise))
+    fallback in DOM: false
+    while data is loading      connected: true   visible: true   ref.current: <input id="inside">
+    after data arrives         connected: true   visible: true   ref.current: <input id="inside">
+  [console] none
+
+==================== r12-suspense-deferred-value.jsx ====================
+
+--- dev + StrictMode
+  fallback in DOM: false
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+--- dev, no StrictMode
+  fallback in DOM: false
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+--- production build
+  fallback in DOM: false
+  still pending                connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  resolved                     connected: true   visible: true   ref.current: <input id="inside">  same node: true
+  [console] none
+
+==================== r13-callback-inline-cleanup.jsx ====================
+
+--- dev + StrictMode
+  mount               : attach INPUT -> cleanup -> attach INPUT
+  unrelated re-render : cleanup -> attach INPUT
+  and another         : cleanup -> attach INPUT
+  unmount             : cleanup
+  [console] none
+
+--- dev, no StrictMode
+  mount               : attach INPUT
+  unrelated re-render : cleanup -> attach INPUT
+  and another         : cleanup -> attach INPUT
+  unmount             : cleanup
+  [console] none
+
+--- production build
+  mount               : attach INPUT
+  unrelated re-render : cleanup -> attach INPUT
+  and another         : cleanup -> attach INPUT
+  unmount             : cleanup
+  [console] none
+
+==================== r14-callback-stable.jsx ====================
+
+--- dev + StrictMode
+  mount               : attach INPUT -> cleanup -> attach INPUT
+  unrelated re-render : (nothing)
+  and another         : (nothing)
+  unmount             : cleanup
+  [console] none
+
+--- dev, no StrictMode
+  mount               : attach INPUT
+  unrelated re-render : (nothing)
+  and another         : (nothing)
+  unmount             : cleanup
+  [console] none
+
+--- production build
+  mount               : attach INPUT
+  unrelated re-render : (nothing)
+  and another         : (nothing)
+  unmount             : cleanup
+  [console] none
+
+==================== r15-callback-inline-no-cleanup.jsx ====================
+
+--- dev + StrictMode
+  mount               : called with the input -> called with null -> called with the input
+  unrelated re-render : called with null -> called with the input
+  and another         : called with null -> called with the input
+  unmount             : called with null
+  [console] none
+
+--- dev, no StrictMode
+  mount               : called with the input
+  unrelated re-render : called with null -> called with the input
+  and another         : called with null -> called with the input
+  unmount             : called with null
+  [console] none
+
+--- production build
+  mount               : called with the input
+  unrelated re-render : called with null -> called with the input
+  and another         : called with null -> called with the input
+  unmount             : called with null
+  [console] none
+
+==================== r16-callback-activity-suspense.jsx ====================
+
+--- dev + StrictMode
+  mount             : attach -> cleanup -> attach
+  Activity hidden   : cleanup
+  Activity visible  : attach -> cleanup -> attach
+  fallback shows    : cleanup
+  content revealed  : attach
+  [console] none
+
+--- dev, no StrictMode
+  mount             : attach
+  Activity hidden   : cleanup
+  Activity visible  : attach
+  fallback shows    : cleanup
+  content revealed  : attach
+  [console] none
+
+--- production build
+  mount             : attach
+  Activity hidden   : cleanup
+  Activity visible  : attach
+  fallback shows    : cleanup
+  content revealed  : attach
+  [console] none
+
+==================== r17-map-implicit-return.jsx ====================
+
+--- dev + StrictMode
+  ref={(node) => nodes.current.set(id, node)}   (ItemsImplicit)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { nodes.current.set(id, node); }}   (ItemsBraces)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { set; return () => { delete } }}   (ItemsCleanup)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li c:li
+  [console] none
+
+--- dev, no StrictMode
+  ref={(node) => nodes.current.set(id, node)}   (ItemsImplicit)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { nodes.current.set(id, node); }}   (ItemsBraces)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { set; return () => { delete } }}   (ItemsCleanup)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li c:li
+  [console] none
+
+--- production build
+  ref={(node) => nodes.current.set(id, node)}   (ItemsImplicit)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { nodes.current.set(id, node); }}   (ItemsBraces)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li b:null c:li
+  ref={(node) => { set; return () => { delete } }}   (ItemsCleanup)
+    3 items mounted: a:li b:li c:li
+    after Remove b : a:li c:li
+  [console] none
+
+==================== r18-strict-mode-mount.jsx ====================
+
+--- dev + StrictMode
+  first mount: ref attach -> layout effect -> effect -> layout cleanup -> ref cleanup -> effect cleanup -> ref attach -> layout effect -> effect
+  [console] none
+
+--- dev, no StrictMode
+  first mount: ref attach -> layout effect -> effect
+  [console] none
+
+--- production build
+  first mount: ref attach -> layout effect -> effect
+  [console] none
+
+==================== r19-fragment-child-added-later.jsx ====================
+
+--- dev + StrictMode
+  after mount:        Seen: card-1, card-2
+  after Add card:     Seen: card-1, card-2, card-3   | observe() called for: card-3
+  after Remove first: unobserve() called for: card-1
+  [console] none
+
+--- dev, no StrictMode
+  after mount:        Seen: card-1, card-2
+  after Add card:     Seen: card-1, card-2, card-3   | observe() called for: card-3
+  after Remove first: unobserve() called for: card-1
+  [console] none
+
+--- production build
+  after mount:        Seen: card-1, card-2
+  after Add card:     Seen: card-1, card-2, card-3   | observe() called for: card-3
+  after Remove first: unobserve() called for: card-1
+  [console] none
+
+==================== r20-fragment-empty-and-hidden.jsx ====================
+
+--- dev + StrictMode
+  no children            <p> in DOM: false  ref.current: FragmentInstance
+  one child              <p> in DOM: true   ref.current: FragmentInstance
+  Activity hidden        <p> in DOM: true   ref.current: null
+  Activity visible       <p> in DOM: true   ref.current: FragmentInstance
+  same FragmentInstance as before hiding: true
+  [console] none
+
+--- dev, no StrictMode
+  no children            <p> in DOM: false  ref.current: FragmentInstance
+  one child              <p> in DOM: true   ref.current: FragmentInstance
+  Activity hidden        <p> in DOM: true   ref.current: null
+  Activity visible       <p> in DOM: true   ref.current: FragmentInstance
+  same FragmentInstance as before hiding: true
+  [console] none
+
+--- production build
+  no children            <p> in DOM: false  ref.current: FragmentInstance
+  one child              <p> in DOM: true   ref.current: FragmentInstance
+  Activity hidden        <p> in DOM: true   ref.current: null
+  Activity visible       <p> in DOM: true   ref.current: FragmentInstance
+  same FragmentInstance as before hiding: true
+  [console] none
+
+==================== r21-effect-cleanup.jsx ====================
+
+--- dev + StrictMode
+  Activity hide: useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  real unmount : useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  [console] none
+
+--- dev, no StrictMode
+  Activity hide: useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  real unmount : useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  [console] none
+
+--- production build
+  Activity hide: useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  real unmount : useLayoutEffect cleanup: ref.current=input, captured=input -> useEffect cleanup: ref.current=null, captured=input
+  [console] none
+
+==================== r23-settings-example.jsx ====================
+
+--- dev + StrictMode
+  SettingsBroken       (setTab, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: nothing
+  SettingsFixed        (flushSync, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffect       (effect, new object per Save)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffectString (effect, string state)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  [console] none
+
+--- dev, no StrictMode
+  SettingsBroken       (setTab, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: nothing
+  SettingsFixed        (flushSync, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffect       (effect, new object per Save)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffectString (effect, string state)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  [console] none
+
+--- production build
+  SettingsBroken       (setTab, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: nothing
+  SettingsFixed        (flushSync, then focus)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffect       (effect, new object per Save)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: email
+    3. Same again:                                Profile shown: true, focus: email
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  SettingsEffectString (effect, string state)
+    1. On Profile, email invalid, Save:           focus: email
+    2. On Billing, email invalid, Save:           Profile shown: true, focus: nothing
+    3. Same again:                                Profile shown: true, focus: nothing
+    4. Valid email, card invalid, Save on Profile: Billing shown: true, focus: card
+  [console] none
+
+==================== r24-article-components.jsx ====================
+
+--- dev + StrictMode
+  HiddenInput.jsx
+    visible       connected: true  visible: true  ref.current is null: false
+    hidden        connected: true  visible: false ref.current is null: true   same node: true
+    shown again   connected: true  visible: true  ref.current is null: false   same node: true
+  SearchPanel.jsx (plain setState)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelTransition.jsx (startTransition)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwait.jsx (update after an await, not re-wrapped)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwaitFixed.jsx (update after an await, wrapped again)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  OpenSearch.jsx (setOpen, then focus)
+    right after setOpen: null   input focused: false
+  OpenSearchFixed.jsx (flushSync, then focus)
+    right after setOpen: input   input focused: true
+  SharedRef.jsx (page search input + palette input share one ref)
+    palette closed  page input: connected true, visible true   ref.current is null: false
+    palette open    inputs on page: 2   ref.current is null: false
+    palette closed  page input: connected true, visible true   ref.current is null: true
+  RefProp.jsx
+    effect logs: DropsRef: null -> PassesRef: input -> DropsRef: null -> PassesRef: input
+  [console] none
+
+--- dev, no StrictMode
+  HiddenInput.jsx
+    visible       connected: true  visible: true  ref.current is null: false
+    hidden        connected: true  visible: false ref.current is null: true   same node: true
+    shown again   connected: true  visible: true  ref.current is null: false   same node: true
+  SearchPanel.jsx (plain setState)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelTransition.jsx (startTransition)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwait.jsx (update after an await, not re-wrapped)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwaitFixed.jsx (update after an await, wrapped again)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  OpenSearch.jsx (setOpen, then focus)
+    right after setOpen: null   input focused: false
+  OpenSearchFixed.jsx (flushSync, then focus)
+    right after setOpen: input   input focused: true
+  SharedRef.jsx (page search input + palette input share one ref)
+    palette closed  page input: connected true, visible true   ref.current is null: false
+    palette open    inputs on page: 2   ref.current is null: false
+    palette closed  page input: connected true, visible true   ref.current is null: true
+  RefProp.jsx
+    effect logs: DropsRef: null -> PassesRef: input
+  [console] none
+
+--- production build
+  HiddenInput.jsx
+    visible       connected: true  visible: true  ref.current is null: false
+    hidden        connected: true  visible: false ref.current is null: true   same node: true
+    shown again   connected: true  visible: true  ref.current is null: false   same node: true
+  SearchPanel.jsx (plain setState)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelTransition.jsx (startTransition)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwait.jsx (update after an await, not re-wrapped)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: false ref.current is null: true   fallback shown: true   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  SearchPanelAwaitFixed.jsx (update after an await, wrapped again)
+    before        connected: true  visible: true  ref.current is null: false
+    loading       connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true
+    resolved      connected: true  visible: true  ref.current is null: false   fallback shown: false   same node: true   text: 3 results for "refs"
+  OpenSearch.jsx (setOpen, then focus)
+    right after setOpen: null   input focused: false
+  OpenSearchFixed.jsx (flushSync, then focus)
+    right after setOpen: input   input focused: true
+  SharedRef.jsx (page search input + palette input share one ref)
+    palette closed  page input: connected true, visible true   ref.current is null: false
+    palette open    inputs on page: 2   ref.current is null: false
+    palette closed  page input: connected true, visible true   ref.current is null: true
+  RefProp.jsx
+    effect logs: DropsRef: null -> PassesRef: input
+  [console] none
+
+==================== r25-console-control.jsx ====================
+
+--- dev + StrictMode
+  control ran
+  [console] error: Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. Check the top-level render call using <ul>. 
+  [console] warning: plain warn control
+
+--- dev, no StrictMode
+  control ran
+  [console] error: Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. Check the top-level render call using <ul>. 
+  [console] warning: plain warn control
+
+--- production build
+  control ran
+  [console] warning: plain warn control
+
+==================== r26-fragment-around-component.jsx ====================
+
+--- dev + StrictMode
+  input's parent element: <label> (the first-level DOM child of the Fragment)
+  before click: input focused: false
+  after fragmentRef.current.focus(): input focused: true
+  [console] none
+
+--- dev, no StrictMode
+  input's parent element: <label> (the first-level DOM child of the Fragment)
+  before click: input focused: false
+  after fragmentRef.current.focus(): input focused: true
+  [console] none
+
+--- production build
+  input's parent element: <label> (the first-level DOM child of the Fragment)
+  before click: input focused: false
+  after fragmentRef.current.focus(): input focused: true
+  [console] none
+
+==================== r27-check-visibility.jsx ====================
+
+--- dev + StrictMode
+  no styles            checkVisibility(): true   with options: true
+  display: none        checkVisibility(): false  with options: false
+  opacity: 0           checkVisibility(): true   with options: false
+  visibility: hidden   checkVisibility(): true   with options: false
+  [console] none
+
+--- dev, no StrictMode
+  no styles            checkVisibility(): true   with options: true
+  display: none        checkVisibility(): false  with options: false
+  opacity: 0           checkVisibility(): true   with options: false
+  visibility: hidden   checkVisibility(): true   with options: false
+  [console] none
+
+--- production build
+  no styles            checkVisibility(): true   with options: true
+  display: none        checkVisibility(): false  with options: false
+  opacity: 0           checkVisibility(): true   with options: false
+  visibility: hidden   checkVisibility(): true   with options: false
+  [console] none
+
+==================== r28-activity-in-transition.jsx ====================
+
+--- dev + StrictMode
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden inside a Transition   connected: true   visible: false  ref.current: null  same node: true
+  shown inside a Transition    connected: true   visible: true   ref.current: <input id="field">  same node: true
+  [console] none
+
+--- dev, no StrictMode
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden inside a Transition   connected: true   visible: false  ref.current: null  same node: true
+  shown inside a Transition    connected: true   visible: true   ref.current: <input id="field">  same node: true
+  [console] none
+
+--- production build
+  visible                      connected: true   visible: true   ref.current: <input id="field">
+  hidden inside a Transition   connected: true   visible: false  ref.current: null  same node: true
+  shown inside a Transition    connected: true   visible: true   ref.current: <input id="field">  same node: true
+  [console] none
+
+==================== TypeScript (r22 and examples/Items*.tsx) ====================
+
+--- typescript 5.9.3, @types/react 19.3.4, strict
+  ERROR examples/ItemsImplicit.tsx
+         line 13: ref={(node) => nodes.current.set(id, node)}
+         TS2322: Type '(node: HTMLLIElement | null) => Map<string, HTMLLIElement | null>' is not assignable to type 'Ref<HTMLLIElement> | undefined'.   Type '(node: HTMLLIElement | null) => Map<string, HTMLLIElement | null>' is not assignable to type '(instance: HTMLLIElement | null) => void | (() => VoidOrUndefinedOnly)'.     Type 'Map<string, HTMLLIElement | null>' is not assignable to type 'void | (() => VoidOrUndefinedOnly)'.
+  ok    examples/ItemsBraces.tsx
+  ok    examples/ItemsCleanup.tsx
+  ERROR experiments/r22-typescript.tsx
+         line 6: export const implicitReturn = <li ref={(n) => map.set(id, n)} />;
+         TS2322: Type '(n: HTMLLIElement | null) => Map<string, HTMLLIElement | null>' is not assignable to type 'Ref<HTMLLIElement> | undefined'.   Type '(n: HTMLLIElement | null) => Map<string, HTMLLIElement | null>' is not assignable to type '(instance: HTMLLIElement | null) => void | (() => VoidOrUndefinedOnly)'.     Type 'Map<string, HTMLLIElement | null>' is not assignable to type 'void | (() => VoidOrUndefinedOnly)'.
+         line 9: export const withConciseCleanup = <li ref={(n) => { map.set(id, n); return () => map.delete(id); }} />;
+         TS2322: Type '(n: HTMLLIElement | null) => () => boolean' is not assignable to type 'Ref<HTMLLIElement> | undefined'.   Type '(n: HTMLLIElement | null) => () => boolean' is not assignable to type '(instance: HTMLLIElement | null) => void | (() => VoidOrUndefinedOnly)'.     Type '() => boolean' is not assignable to type 'void | (() => VoidOrUndefinedOnly)'.       Type '() => boolean' is not assignable to type '() => VoidOrUndefinedOnly'.         Type 'boolean' is not assignable to type 'VoidOrUndefinedOnly'.
